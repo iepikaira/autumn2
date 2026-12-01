@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>iEpikaira | The Quiet Room</title>
+
+  <meta name="description"
+        content="Leave the noise outside. Enter the iEpikaira Quiet Room, a peaceful window into forests, mountains and nature.">
+
+  <meta name="theme-color" content="#10231e">
+
+  <meta property="og:title" content="iEpikaira | The Quiet Room">
+  <meta property="og:description"
+        content="A little distance from the noise. Experience nature, atmosphere and silence.">
+  <meta property="og:type" content="website">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #10231e;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    #iepikaira-nature-room {
+      --room-ink: #f3f0e6;
+      --room-muted: rgba(243,240,230,.72);
+      --room-accent: #d65b45;
+
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      margin: 0;
+      overflow: hidden;
+      background: #10231e;
+      color: var(--room-ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    #iepikaira-nature-room * {
+      box-sizing: border-box;
+    }
+
+    /* VIDEO BACKGROUND */
+
+    #iepikaira-nature-room .iep-room-media,
+    #iepikaira-nature-room #iep-room-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 68% 28%,
+          rgba(119,145,105,.28),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 20% 85%,
+          rgba(76,110,82,.34),
+          transparent 42%
+        ),
+        linear-gradient(
+          135deg,
+          #1d382e,
+          #0b1716 72%
+        );
+    }
+
+    #iepikaira-nature-room #iep-room-player iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: block;
+      max-width: none;
+      border: 0;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    /* CINEMATIC OVERLAY */
+
+    #iepikaira-nature-room .iep-room-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(5,16,13,.86) 0%,
+          rgba(5,16,13,.62) 43%,
+          rgba(5,16,13,.20) 100%
+        ),
+        linear-gradient(
+          0deg,
+          rgba(3,12,10,.78) 0%,
+          transparent 42%,
+          rgba(4,14,12,.22) 100%
+        );
+    }
+
+    #iepikaira-nature-room .iep-room-atmosphere {
+      position: absolute;
+      z-index: 1;
+      inset: -20%;
+      pointer-events: none;
+      opacity: .38;
+
+      background:
+        radial-gradient(
+          ellipse at 70% 42%,
+          rgba(220,207,159,.16),
+          transparent 35%
+        );
+
+      animation: iepRoomDrift 24s ease-in-out infinite alternate;
+    }
+
+    /* MAIN LAYOUT */
+
+    #iepikaira-nature-room .iep-room-content {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      width: 100%;
+      height: 100%;
+      padding: clamp(26px,5.2vw,72px);
+    }
+
+    /* BRAND */
+
+    #iepikaira-nature-room .iep-room-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      color: var(--room-ink);
+
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    #iepikaira-nature-room .iep-room-brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .015em;
+      text-transform: none;
+    }
+
+    #iepikaira-nature-room .iep-room-brand-rule {
+      width: 1px;
+      height: 20px;
+      background: rgba(243,240,230,.42);
+    }
+
+    #iepikaira-nature-room .iep-room-brand-label {
+      color: rgba(243,240,230,.76);
+      font-size: 10px;
+      letter-spacing: .22em;
+    }
+
+    /* INTRODUCTION */
+
+    #iepikaira-nature-room .iep-room-intro {
+      width: min(690px,100%);
+      margin: auto 0;
+      padding: 54px 0 48px;
+    }
+
+    #iepikaira-nature-room .iep-room-eyebrow {
+      margin: 0 0 19px;
+
+      color: #d8caa5;
+
+      font: 600 10px/1.5 Arial, Helvetica, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    #iepikaira-nature-room h1 {
+      max-width: 690px;
+      margin: 0;
+
+      color: var(--room-ink);
+
+      font: 400 clamp(46px,7.5vw,92px)/.98
+        Georgia, "Times New Roman", serif;
+
+      letter-spacing: -.055em;
+
+      text-shadow: 0 3px 25px rgba(0,0,0,.2);
+    }
+
+    #iepikaira-nature-room h1 span {
+      color: #d9d0b9;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    #iepikaira-nature-room .iep-room-description {
+      max-width: 455px;
+      margin: 25px 0 0;
+
+      color: var(--room-muted);
+
+      font: 16px/1.75 Arial, Helvetica, sans-serif;
+      letter-spacing: .01em;
+    }
+
+    /* FOOTER AND CONTROLS */
+
+    #iepikaira-nature-room .iep-room-footer {
+      width: min(760px,100%);
+    }
+
+    #iepikaira-nature-room .iep-room-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+    }
+
+    #iepikaira-nature-room button {
+      min-height: 46px;
+      padding: 0 19px;
+
+      border: 1px solid rgba(243,240,230,.44);
+      border-radius: 2px;
+
+      background: rgba(7,18,15,.28);
+      color: var(--room-ink);
+
+      cursor: pointer;
+
+      font: 600 10px/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+
+      transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+    }
+
+    #iepikaira-nature-room button:hover:not(:disabled) {
+      border-color: rgba(243,240,230,.86);
+      background: rgba(243,240,230,.12);
+      transform: translateY(-1px);
+    }
+
+    #iepikaira-nature-room button:focus-visible {
+      outline: 2px solid #e8d9ae;
+      outline-offset: 3px;
+    }
+
+    #iepikaira-nature-room button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    #iepikaira-nature-room .iep-room-primary {
+      min-width: 184px;
+
+      border-color: #e4d6b5;
+      background: #e4d6b5;
+      color: #18251f;
+    }
+
+    #iepikaira-nature-room .iep-room-primary:hover:not(:disabled) {
+      border-color: #f5ecd8;
+      background: #f5ecd8;
+    }
+
+    #iepikaira-nature-room .iep-room-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    #iepikaira-nature-room .iep-room-controls[hidden],
+    #iepikaira-nature-room #iep-room-enter[hidden] {
+      display: none !important;
+    }
+
+    /* STATUS */
+
+    #iepikaira-nature-room .iep-room-statusline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
+
+      min-height: 18px;
+
+      color: rgba(243,240,230,.88);
+
+      font: 600 9px/1.6 Arial, Helvetica, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    #iepikaira-nature-room .iep-room-separator {
+      color: var(--room-accent);
+    }
+
+    #iepikaira-nature-room .iep-room-track {
+      color: rgba(243,240,230,.68);
+      font-weight: 400;
+      letter-spacing: .08em;
+      text-transform: none;
+    }
+
+    #iepikaira-nature-room .iep-room-note {
+      margin: 10px 0 0;
+
+      color: rgba(243,240,230,.52);
+
+      font: 11px/1.6 Arial, Helvetica, sans-serif;
+    }
+
+    /* ANIMATION */
+
+    @keyframes iepRoomDrift {
+      from {
+        transform: translate3d(-1.5%,-1%,0) scale(1);
+      }
+
+      to {
+        transform: translate3d(1.5%,1%,0) scale(1.06);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width:680px) {
+
+      #iepikaira-nature-room {
+        min-height: 560px;
+      }
+
+      #iepikaira-nature-room .iep-room-content {
+        padding: 26px 22px 30px;
+      }
+
+      #iepikaira-nature-room .iep-room-brand-name {
+        font-size: 19px;
+      }
+
+      #iepikaira-nature-room .iep-room-brand-label {
+        font-size: 8px;
+        letter-spacing: .15em;
+      }
+
+      #iepikaira-nature-room .iep-room-intro {
+        padding: 38px 0;
+      }
+
+      #iepikaira-nature-room h1 {
+        font-size: clamp(48px,14vw,70px);
+      }
+
+      #iepikaira-nature-room .iep-room-description {
+        max-width: 340px;
+        font-size: 14px;
+      }
+
+      #iepikaira-nature-room .iep-room-actions {
+        gap: 8px;
+      }
+
+      #iepikaira-nature-room button {
+        min-height: 43px;
+        padding: 0 13px;
+        font-size: 9px;
+      }
+
+      #iepikaira-nature-room .iep-room-primary {
+        min-width: 168px;
+      }
+
+      #iepikaira-nature-room .iep-room-statusline {
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      #iepikaira-nature-room .iep-room-atmosphere {
+        animation: none;
+      }
+
+      #iepikaira-nature-room button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="iepikaira-nature-room">
+
+  <!-- VIDEO BACKGROUND -->
+
+  <div class="iep-room-media" aria-hidden="true">
+    <div id="iep-room-player"></div>
+  </div>
+
+  <div class="iep-room-shade" aria-hidden="true"></div>
+  <div class="iep-room-atmosphere" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+
+  <div class="iep-room-content">
+
+    <!-- BRAND -->
+
+    <header class="iep-room-brand">
+
+      <span class="iep-room-brand-name">
+        iEpikaira
+      </span>
+
+      <span class="iep-room-brand-rule"></span>
+
+      <span class="iep-room-brand-label">
+        The Quiet Room
+      </span>
+
+    </header>
+
+    <!-- INTRODUCTION -->
+
+    <main class="iep-room-intro">
+
+      <p class="iep-room-eyebrow">
+        A little distance from the noise
+      </p>
+
+      <h1>
+        Leave the noise<br>
+        <span>outside.</span>
+      </h1>
+
+      <p class="iep-room-description">
+        A moving window into forests, mountains and open landscapes.
+        Take a breath, settle in, and let the world slow down.
+      </p>
+
+    </main>
+
+    <!-- PLAYER CONTROLS -->
+
+    <footer class="iep-room-footer">
+
+      <div class="iep-room-actions">
+
+        <button
+          type="button"
+          class="iep-room-primary"
+          id="iep-room-enter">
+
+          Enter the room&nbsp; →
+
+        </button>
+
+        <div
+          class="iep-room-controls"
+          id="iep-room-controls"
+          hidden>
+
+          <button type="button" id="iep-room-play">
+            Ⅱ Pause
+          </button>
+
+          <button
+            type="button"
+            id="iep-room-sound"
+            aria-pressed="false">
+
+            Turn sound on
+
+          </button>
+
+          <button type="button" id="iep-room-next">
+            Next scene&nbsp; →
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PLAYBACK STATUS -->
+
+      <div class="iep-room-statusline" aria-live="polite">
+
+        <span id="iep-room-status">
+          Ready when you are
+        </span>
+
+        <span class="iep-room-separator">✦</span>
+
+        <span class="iep-room-track" id="iep-room-track">
+          A quiet place to pause
+        </span>
+
+      </div>
+
+      <p class="iep-room-note">
+        Scenes are chosen at random. Unavailable or non-embeddable
+        videos are skipped automatically.
+      </p>
+
+    </footer>
+
+  </div>
+
+  <!-- YOUTUBE PLAYER SCRIPT -->
+
+  <script>
+    (function () {
+
+      "use strict";
+
+      var root = document.getElementById("iepikaira-nature-room");
+
+      if (!root || root.getAttribute("data-iep-room-ready") === "1") {
+        return;
+      }
+
+      root.setAttribute("data-iep-room-ready", "1");
+
+      /*
+       * THE FIVE ORIGINAL VIDEO SOURCES
+       *
+       * Each video is tried in a random order.
+       * A video enters the playable collection only
+       * after YouTube confirms that playback has started.
+       */
+
+      var VIDEO_IDS = [
+        "y13JsbpHaT4",
+        "xSqxgBuN4ac",
+        "qsCCpKMQFyQ",
+        "mR_EHKZz7Dg",
+        "BTMjD7_evjE"
+      ];
+
+      var enterButton = root.querySelector("#iep-room-enter");
+      var controls = root.querySelector("#iep-room-controls");
+      var playButton = root.querySelector("#iep-room-play");
+      var soundButton = root.querySelector("#iep-room-sound");
+      var nextButton = root.querySelector("#iep-room-next");
+
+      var statusLine = root.querySelector("#iep-room-status");
+      var trackLine = root.querySelector("#iep-room-track");
+
+      var player = null;
+      var playerReady = false;
+
+      var queue = [];
+      var workingVideos = [];
+
+      var verified = Object.create(null);
+      var failed = Object.create(null);
+
+      var currentVideoId = null;
+      var currentPlaying = false;
+
+      var loadTimer = null;
+      var skipTimer = null;
+
+      var attemptNumber = 0;
+
+      /* STATUS MESSAGE */
+
+      function setStatus(message) {
+        statusLine.textContent = message;
+      }
+
+      /* RANDOM SHUFFLE */
+
+      function shuffle(items) {
+
+        var copy = items.slice();
+
+        for (var i = copy.length - 1; i > 0; i--) {
+
+          var j = Math.floor(Math.random() * (i + 1));
+
+          var temp = copy[i];
+
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+
+        return copy;
+      }
+
+      /* RESPONSIVE VIDEO DIMENSIONS */
+
+      function resizePlayer() {
+
+        if (!player) return;
+
+        var frame = root.querySelector("#iep-room-player iframe");
+
+        if (!frame) return;
+
+        var bounds = root.getBoundingClientRect();
+
+        var scale = Math.max(
+          bounds.width / 16,
+          bounds.height / 9
+        );
+
+        frame.style.width = (16 * scale) + "px";
+        frame.style.height = (9 * scale) + "px";
+      }
+
+      /* LOAD YOUTUBE IFRAME API */
+
+      function loadYouTubeApi() {
+
+        return new Promise(function (resolve, reject) {
+
+          if (window.YT && window.YT.Player) {
+
+            resolve();
+            return;
+          }
+
+          var settled = false;
+
+          var timeout = window.setTimeout(function () {
+
+            if (settled) return;
+
+            settled = true;
+
+            reject(
+              new Error("YouTube player could not be loaded.")
+            );
+
+          }, 20000);
+
+          var previousCallback = window.onYouTubeIframeAPIReady;
+
+          window.onYouTubeIframeAPIReady = function () {
+
+            if (typeof previousCallback === "function") {
+
+              try {
+                previousCallback();
+              } catch (ignore) {}
+            }
+
+            if (settled) return;
+
+            settled = true;
+
+            window.clearTimeout(timeout);
+
+            resolve();
+          };
+
+          var existingScript = document.querySelector(
+            'script[src*="youtube.com/iframe_api"]'
+          );
+
+          if (!existingScript) {
+
+            var script = document.createElement("script");
+
+            script.src = "https://www.youtube.com/iframe_api";
+
+            script.async = true;
+
+            script.onerror = function () {
+
+              if (settled) return;
+
+              settled = true;
+
+              window.clearTimeout(timeout);
+
+              reject(
+                new Error("YouTube player script could not be downloaded.")
+              );
+            };
+
+            document.head.appendChild(script);
+          }
+
+        });
+      }
+
+      /* REMOVE UNAVAILABLE VIDEOS */
+
+      function removeFromWorking(id) {
+
+        workingVideos = workingVideos.filter(function (videoId) {
+
+          return videoId !== id;
+
+        });
+      }
+
+      /* NEW RANDOM QUEUE */
+
+      function refillQueue() {
+
+        if (!workingVideos.length) {
+          return false;
+        }
+
+        queue = shuffle(workingVideos);
+
+        // Avoid repeating the last video immediately.
+
+        if (
+          queue.length > 1 &&
+          queue[0] === currentVideoId
+        ) {
+
+          var first = queue.shift();
+
+          queue.push(first);
+        }
+
+        return true;
+      }
+
+      /* ALL VIDEOS FAILED */
+
+      function finishIfNothingWorks() {
+
+        if (workingVideos.length) {
+          return false;
+        }
+
+        if (player && typeof player.stopVideo === "function") {
+          player.stopVideo();
+        }
+
+        setStatus("No supplied video could be played here");
+
+        trackLine.textContent =
+          "Try opening the original links directly on YouTube.";
+
+        playButton.disabled = true;
+        nextButton.disabled = true;
+        soundButton.disabled = true;
+
+        return true;
+      }
+
+      /* PLAY NEXT VIDEO */
+
+      function playNextVideo() {
+
+        if (!player || !playerReady) {
+          return;
+        }
+
+        window.clearTimeout(loadTimer);
+        window.clearTimeout(skipTimer);
+
+        currentPlaying = false;
+
+        if (!queue.length && !refillQueue()) {
+
+          finishIfNothingWorks();
+
+          return;
+        }
+
+        currentVideoId = queue.shift();
+
+        attemptNumber++;
+
+        setStatus("Checking landscape " + attemptNumber);
+
+        trackLine.textContent = "Connecting to YouTube…";
+
+        playButton.textContent = "Ⅱ Pause";
+
+        /*
+         * If a video does not start within 25 seconds,
+         * skip it and try another candidate.
+         */
+
+        loadTimer = window.setTimeout(function () {
+
+          if (
+            !currentPlaying &&
+            currentVideoId &&
+            !failed[currentVideoId]
+          ) {
+
+            failed[currentVideoId] = true;
+
+            removeFromWorking(currentVideoId);
+
+            setStatus("This scene did not respond — skipping");
+
+            playNextVideo();
+          }
+
+        }, 25000);
+
+        /*
+         * Muted playback allows the browser to start
+         * playback following the visitor's button click.
+         */
+
+        player.loadVideoById({
+          videoId: currentVideoId,
+          suggestedQuality: "hd1080"
+        });
+      }
+
+      /* HANDLE UNAVAILABLE VIDEO */
+
+      function skipUnavailableVideo(message) {
+
+        window.clearTimeout(loadTimer);
+
+        if (currentVideoId) {
+
+          failed[currentVideoId] = true;
+
+          removeFromWorking(currentVideoId);
+        }
+
+        currentPlaying = false;
+
+        setStatus(
+          message || "This video is unavailable — skipping"
+        );
+
+        window.clearTimeout(skipTimer);
+
+        skipTimer = window.setTimeout(
+          playNextVideo,
+          750
+        );
+      }
+
+      /* PLAYER INITIALIZATION */
+
+      function onPlayerReady(event) {
+
+        playerReady = true;
+
+        // Start muted. The visitor chooses when to enable sound.
+
+        event.target.mute();
+        event.target.setVolume(68);
+
+        controls.hidden = false;
+        enterButton.hidden = true;
+
+        resizePlayer();
+
+        // The first selection contains all five candidates.
+
+        queue = shuffle(VIDEO_IDS);
+
+        setStatus("Finding a landscape for you");
+
+        playNextVideo();
+      }
+
+      /* PLAYER STATE CHANGES */
+
+      function onPlayerStateChange(event) {
+
+        if (event.data === window.YT.PlayerState.PLAYING) {
+
+          currentPlaying = true;
+
+          window.clearTimeout(loadTimer);
+
+          /*
+           * Accept a candidate only after actual playback
+           * has begun. This is the live availability test.
+           */
+
+          if (
+            currentVideoId &&
+            !verified[currentVideoId]
+          ) {
+
+            verified[currentVideoId] = true;
+
+            workingVideos.push(currentVideoId);
+          }
+
+          setStatus("Now playing");
+
+          var videoData = event.target.getVideoData
+            ? event.target.getVideoData()
+            : null;
+
+          trackLine.textContent =
+            (videoData && videoData.title)
+              ? videoData.title
+              : "A quiet landscape";
+
+          playButton.textContent = "Ⅱ Pause";
+
+        }
+
+        else if (event.data === window.YT.PlayerState.PAUSED) {
+
+          currentPlaying = false;
+
+          playButton.textContent = "▶ Resume";
+
+        }
+
+        else if (event.data === window.YT.PlayerState.ENDED) {
+
+          currentPlaying = false;
+
+          setStatus("Moving to the next landscape");
+
+          window.setTimeout(playNextVideo, 500);
+        }
+      }
+
+      /* YOUTUBE PLAYER ERRORS */
+
+      function onPlayerError(event) {
+
+        var code = event && event.data;
+
+        var reason;
+
+        if (code === 100) {
+
+          reason = "Video removed or private";
+
+        }
+
+        else if (code === 101 || code === 150) {
+
+          reason = "Embedding is not allowed";
+
+        }
+
+        else if (code === 153) {
+
+          reason = "YouTube could not verify the embed request";
+
+        }
+
+        else {
+
+          reason = "Video could not be played";
+        }
+
+        skipUnavailableVideo(reason + " — skipping");
+      }
+
+      /* AUTOPLAY BLOCKED */
+
+      function onAutoplayBlocked() {
+
+        window.clearTimeout(loadTimer);
+
+        setStatus("Playback was blocked — press Play to begin");
+
+        playButton.textContent = "▶ Play";
+      }
+
+      /* CREATE YOUTUBE PLAYER */
+
+      function createPlayer() {
+
+        player = new window.YT.Player(
+          "iep-room-player",
+          {
+
+            width: "1280",
+            height: "720",
+
+            playerVars: {
+
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              playsinline: 1,
+              rel: 0,
+              iv_load_policy: 3,
+              enablejsapi: 1,
+              origin: window.location.origin
+
+            },
+
+            events: {
+
+              onReady: onPlayerReady,
+
+              onStateChange: onPlayerStateChange,
+
+              onError: onPlayerError,
+
+              onAutoplayBlocked: onAutoplayBlocked
+
+            }
+
+          }
+        );
+      }
+
+      /* ENTER THE ROOM */
+
+      enterButton.addEventListener("click", function () {
+
+        enterButton.disabled = true;
+
+        enterButton.textContent = "Opening the room…";
+
+        setStatus("Preparing the nature room");
+
+        loadYouTubeApi()
+
+          .then(createPlayer)
+
+          .catch(function () {
+
+            enterButton.disabled = false;
+
+            enterButton.textContent = "Try again  →";
+
+            setStatus("YouTube could not be reached");
+
+            trackLine.textContent =
+              "Check your connection and try again.";
+
+          });
+
+      });
+
+      /* PLAY / PAUSE */
+
+      playButton.addEventListener("click", function () {
+
+        if (!player) return;
+
+        var state = player.getPlayerState();
+
+        if (state === window.YT.PlayerState.PLAYING) {
+
+          player.pauseVideo();
+
+        } else {
+
+          player.playVideo();
+        }
+
+      });
+
+      /* SOUND ON / OFF */
+
+      soundButton.addEventListener("click", function () {
+
+        if (!player) return;
+
+        if (player.isMuted()) {
+
+          player.unMute();
+
+          player.setVolume(68);
+
+          soundButton.textContent = "Mute sound";
+
+          soundButton.setAttribute("aria-pressed", "true");
+
+        } else {
+
+          player.mute();
+
+          soundButton.textContent = "Turn sound on";
+
+          soundButton.setAttribute("aria-pressed", "false");
+        }
+
+      });
+
+      /* NEXT LANDSCAPE */
+
+      nextButton.addEventListener("click", function () {
+
+        playNextVideo();
+
+      });
+
+      /* RESIZE VIDEO WHEN WINDOW CHANGES */
+
+      window.addEventListener("resize", resizePlayer);
+
+      window.addEventListener(
+        "orientationchange",
+        resizePlayer
+      );
+
+    })();
+  </script>
+
+</div>
+
+</body>
+</html>
