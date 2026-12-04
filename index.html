@@ -113,7 +113,8 @@ body {
 
 .iep-room-brand {
   position: absolute;
-  top: max(23px, env(safe-area-inset-top));
+  /* Added 10vh to compensate for the -7% top crop */
+  top: calc(10vh + max(23px, env(safe-area-inset-top)));
   left: clamp(18px, 3.5vw, 48px);
   z-index: 3;
   display: flex;
@@ -149,7 +150,8 @@ body {
 
 .iep-room-status {
   position: absolute;
-  bottom: calc(64px + env(safe-area-inset-bottom));
+  /* Added 10vh to compensate for the bottom crop */
+  bottom: calc(10vh + 64px + env(safe-area-inset-bottom));
   left: 50%;
   z-index: 4;
   transform: translateX(-50%);
@@ -175,7 +177,8 @@ body {
 .iep-room-controls {
   position: absolute;
   left: 50%;
-  bottom: max(17px, env(safe-area-inset-bottom));
+  /* Added 10vh to compensate for the bottom crop */
+  bottom: calc(10vh + max(17px, env(safe-area-inset-bottom)));
   z-index: 5;
   transform: translateX(-50%);
   display: flex;
@@ -185,7 +188,7 @@ body {
   padding: 5px 7px;
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 40px;
-  background: rgba(0,0,0,0.65); /* Neutral dark background */
+  background: rgba(0,0,0,0.65);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 5px 25px rgba(0,0,0,0.3);
@@ -248,7 +251,8 @@ body {
 #iep-room-fallback {
   position: absolute;
   left: 50%;
-  bottom: calc(105px + env(safe-area-inset-bottom));
+  /* Added 10vh to compensate for the bottom crop */
+  bottom: calc(10vh + 105px + env(safe-area-inset-bottom));
   z-index: 6;
   transform: translateX(-50%);
   display: none;
@@ -300,7 +304,8 @@ body {
 
 @media (max-width: 600px) {
   .iep-room-brand {
-    top: max(17px, env(safe-area-inset-top));
+    /* Added 10vh here as well */
+    top: calc(10vh + max(17px, env(safe-area-inset-top)));
     left: 17px;
     gap: 8px;
   }
@@ -312,7 +317,8 @@ body {
     letter-spacing: .15em;
   }
   .iep-room-controls {
-    bottom: max(13px, env(safe-area-inset-bottom));
+    /* Added 10vh here as well */
+    bottom: calc(10vh + max(13px, env(safe-area-inset-bottom)));
     gap: 2px;
     padding: 4px 5px;
   }
@@ -326,11 +332,13 @@ body {
     font-size: 11px;
   }
   .iep-room-status {
-    bottom: calc(56px + env(safe-area-inset-bottom));
+    /* Added 10vh here as well */
+    bottom: calc(10vh + 56px + env(safe-area-inset-bottom));
     font-size: 8px;
   }
   #iep-room-fallback {
-    bottom: calc(95px + env(safe-area-inset-bottom));
+    /* Added 10vh here as well */
+    bottom: calc(10vh + 95px + env(safe-area-inset-bottom));
   }
 }
 
